@@ -52,6 +52,7 @@ exclude:
   - Gemfile.lock
   - scripts/
   - docs/
+  - tire-battery-platform/
   - vendor/
   - node_modules/
   - lighthouserc.json

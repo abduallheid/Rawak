@@ -1,0 +1,100 @@
+# Rule parameters for RULE-01..10 (see discovery/01-business-rules.md).
+# These are the keys the config/rules engine will load. Each value carries an
+# effective date and an approval record. `null` means TBD: the rule is not
+# approved, and the build must not invent a default.
+# Money is integer piastres (EGP x 100), per finance-risk.
+
+schema_version: 1
+currency: EGP
+money_unit: piastre
+
+rules:
+  RULE-01:
+    owner: [product-manager, finance-risk]
+    status: draft
+    params:
+      fitment_guarantee_cap_piastres: null
+      covered_costs: null              # subset of [product_swap, return_visit, restocking]
+      customer_data_error_excluded: true   # proposed
+  RULE-02:
+    owner: [inventory-warehouse, product-manager]
+    status: draft
+    params:
+      accepted_size_classes: null
+      accepted_condition_grades: null
+      no_core_policy: null             # one of [charge_now, grace_return]
+      no_core_grace_days: null
+      no_core_charge: full_core_discount   # proposed
+  RULE-03:
+    owner: [merchandising-content, finance-risk]
+    status: draft
+    params:
+      dot_max_age_months_standard: null
+      dot_hard_block_age_months: null
+      opt_in_required_above_months: null
+      dot_discount_ladder: null        # list of {min_age_months, discount_pct}
+  RULE-04:
+    owner: [merchandising-content, finance-risk]
+    status: draft
+    params:
+      proration_basis: null            # per category: months | tread_depth | km
+      free_replacement_period_months: null
+      proration_formula: null
+  RULE-05:                             # Phase 2 (partners)
+    owner: [operations-dispatch, legal]
+    status: draft
+    params:
+      holdback_pct: null
+      claim_window_days: null
+      partner_insurance_required: null
+      partner_liability_cap_piastres: null
+  RULE-06:
+    owner: [operations-dispatch, product-manager]
+    status: draft
+    params:
+      sos_sla_minutes:
+        city_core: null
+        highway_corridor: null
+        outlying: null
+      sla_clock_start_event: null      # proposed: payment_authorized | coi_otp_confirmed
+      breach_compensation: null
+      decline_if_no_eligible_eta_within_sla: true   # proposed
+      dispatch_decision_max_seconds: 60             # NFR-03
+      no_accept_fallback_seconds: 180               # NFR-03
+  RULE-07:
+    owner: [finance-risk]
+    status: draft
+    params:
+      coi_max_order_value_piastres: null
+      coi_deposit_threshold_piastres: null
+      tech_cash_cap_piastres_per_shift: null
+      block_new_coi_at_pct_of_cap: null
+      same_day_deposit_required: true  # proposed
+      cash_variance_tolerance_pct: null
+  RULE-08:
+    owner: [product-manager, finance-risk]
+    status: draft
+    params:
+      free_cancellation_window_minutes: null
+      fee_by_stage_piastres:
+        before_dispatch: null
+        after_dispatch: null
+        technician_en_route: null
+        technician_on_site: null
+        customer_no_show: null
+      failed_visit_reason_codes: null
+  RULE-09:
+    owner: [product-manager, operations-dispatch]
+    status: draft
+    params:
+      substitution_max_price_delta_pct: null
+      substitution_max_price_delta_piastres: null
+      approval_channel: [whatsapp_link, sms_link, otp]   # proposed order
+      allowed_substitution_classes: null
+  RULE-10:
+    owner: [operations-dispatch, legal]
+    status: draft
+    params:
+      safety_refusal_conditions: null
+      refusal_fee_by_cause: null
+      lone_worker_escalation: null
